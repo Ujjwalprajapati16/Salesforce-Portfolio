@@ -1,0 +1,39 @@
+<template>
+  <div>
+    <div class="slds-grid slds-gutters slds-wrap justify-center">
+      <template if:true={result}>
+        <template for:each={result} for:item="article">
+          <div
+            key={article.id}
+            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-around_small"
+          >
+            <div class="slds-box slds-box_xx-small slds-theme_default">
+              <h2 class="slds-text-heading_medium">{article.title}</h2>
+
+              <template if:true={article.urlToImage}>
+                <img
+                  src={article.urlToImage}
+                  alt="Article Image"
+                  class="slds-m-bottom_small"
+                />
+              </template>
+
+              <div class="slds-m-top_small">
+                <p class="slds-text-body_small slds-m-bottom_x-small">
+                  Source: {article.source.name}
+                </p>
+                <p class="slds-text-body_small slds-m-bottom_x-small">
+                  Author: {article.author}
+                </p>
+                <p class="slds-text-body_small slds-m-bottom_x-small">
+                  Published At: {article.publishedAt}
+                </p>
+                <p class="slds-text-body_regular">{article.content}</p>
+              </div>
+            </div>
+          </div>
+        </template>
+      </template>
+    </div>
+  </div>
+</template>
