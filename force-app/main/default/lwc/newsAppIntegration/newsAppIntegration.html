@@ -1,39 +1,85 @@
 <template>
-  <div>
-    <div class="slds-grid slds-gutters slds-wrap justify-center">
-      <template if:true={result}>
-        <template for:each={result} for:item="article">
-          <div
-            key={article.id}
-            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-around_small"
-          >
-            <div class="slds-box slds-box_xx-small slds-theme_default">
-              <h2 class="slds-text-heading_medium">{article.title}</h2>
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1 class="app-title">🌍 News Portal</h1>
 
-              <template if:true={article.urlToImage}>
-                <img
-                  src={article.urlToImage}
-                  alt="Article Image"
-                  class="slds-m-bottom_small"
-                />
-              </template>
+    <div class="filters">
+      <!-- Country Dropdown -->
+      <lightning-combobox
+        name="country"
+        label="Country"
+        value={selectedCountry}
+        placeholder="Select Country"
+        options={countryOptions}
+        onchange={handleCountryChange}
+        class="custom-combobox"
+      ></lightning-combobox>
 
-              <div class="slds-m-top_small">
-                <p class="slds-text-body_small slds-m-bottom_x-small">
-                  Source: {article.source.name}
-                </p>
-                <p class="slds-text-body_small slds-m-bottom_x-small">
-                  Author: {article.author}
-                </p>
-                <p class="slds-text-body_small slds-m-bottom_x-small">
-                  Published At: {article.publishedAt}
-                </p>
-                <p class="slds-text-body_regular">{article.content}</p>
-              </div>
-            </div>
-          </div>
-        </template>
-      </template>
+      <!-- Category Dropdown -->
+      <lightning-combobox
+        name="category"
+        label="Category"
+        value={selectedCategory}
+        placeholder="Select Category"
+        options={categoryOptions}
+        onchange={handleCategoryChange}
+        class="custom-combobox"
+      ></lightning-combobox>
     </div>
+  </header>
+
+  <!-- News Grid -->
+  <div class="news-grid">
+    <template if:true={result}>
+      <template for:each={result} for:item="article">
+        <div
+          key={article.id}
+          class="news-card"
+          onclick={openModal}
+          data-id={article.id}
+        >
+          <template if:true={article.urlToImage}>
+            <img
+              src={article.urlToImage}
+              alt="Article Image"
+              class="news-img"
+            />
+          </template>
+          <template if:false={article.urlToImage}>
+            <img
+              src="https://via.placeholder.com/400x200/ffffff/000000?text=No+Image"
+              alt="No Image Available"
+              class="news-img"
+            />
+          </template>
+          <div class="news-content">
+            <h2>{article.title}</h2>
+            <p class="source">Source: {article.source}</p>
+            <p class="published">{article.publishedAt}</p>
+          </div>
+        </div>
+      </template>
+    </template>
   </div>
+
+  <!-- Modal -->
+  <template if:true={isModalOpen}>
+    <section class="modal-backdrop" onclick={closeModal}>
+      <div class="modal" onclick={stopPropagation}>
+        <button class="close-btn" onclick={closeModal}>✖</button>
+        <h2>{selectedArticle.title}</h2>
+        <template if:true={selectedArticle.urlToImage}>
+          <img
+            src={selectedArticle.urlToImage}
+            alt="Article Image"
+            class="modal-img"
+          />
+        </template>
+        <p class="modal-author">By {selectedArticle.author}</p>
+        <p class="modal-date">{selectedArticle.publishedAt}</p>
+        <p class="modal-content">{selectedArticle.content}</p>
+        <a href={selectedArticle.url} target="_blank">Read Full Article →</a>
+      </div>
+    </section>
+  </template>
 </template>

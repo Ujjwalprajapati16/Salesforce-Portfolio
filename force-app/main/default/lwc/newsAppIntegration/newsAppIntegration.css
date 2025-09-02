@@ -1,0 +1,159 @@
+/* Navbar */
+.navbar {
+    background: linear-gradient(135deg, #0070d2, #4cafef);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.app-title {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.filters {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Grid */
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+    background: #f4f6f9;
+}
+
+/* Cards */
+.news-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.news-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    /* Keeps proportions */
+    border-radius: 8px;
+    background: #fff;
+    /* White background for fallback */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.news-content {
+    padding: 1rem;
+}
+
+.news-content h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.source,
+.published {
+    font-size: 0.8rem;
+    color: #555;
+}
+
+/* Modal */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal {
+    background: #fff;
+    border-radius: 15px;
+    padding: 2rem;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.modal-author,
+.modal-date {
+    font-size: 0.9rem;
+    color: #777;
+    margin-bottom: 0.5rem;
+}
+
+.modal-content {
+    margin: 1rem 0;
+    line-height: 1.5;
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+
+.custom-combobox lightning-base-combobox {
+    min-width: 180px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    background: #fff;
+}
+
+/* Ensures text is black */
+.custom-combobox .slds-input {
+    color: black !important;
+    font-weight: 500;
+}
+
+/* Hover effect */
+.custom-combobox .slds-input:hover {
+    border-color: #1b96ff;
+    box-shadow: 0 0 5px rgba(27, 150, 255, 0.6);
+    transition: all 0.2s ease-in-out;
+}
